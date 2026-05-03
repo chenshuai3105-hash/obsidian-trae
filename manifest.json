@@ -1,0 +1,11 @@
+{
+  "id": "obsidian-trae",
+  "name": "Trae Assistant",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.5",
+  "description": "将 Trae AI 编码代理嵌入 Obsidian，支持文件读写、搜索、命令执行和多步骤工作流",
+  "author": "Trae Team",
+  "authorUrl": "https://github.com/YishenTu/claudian",
+  "fundingUrl": "",
+  "isDesktopOnly": true
+}

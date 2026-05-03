@@ -1,0 +1,1 @@
+export { ChatView, VIEW_TYPE_TRAE_CHAT } from './ChatView';

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+main.js.map
+*.hot-update.js
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/settings.json
+.idea/
+*.iml
+
+# Environment
+.env
+.env.local

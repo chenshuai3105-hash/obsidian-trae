@@ -1,0 +1,1509 @@
+/* ==========================================================================
+   Trae Obsidian Plugin — Styles
+   ==========================================================================
+   Table of Contents:
+   1. CSS Variables
+   2. Layout & Container
+   3. Header & Tab Bar
+   4. Message Area
+   5. Thinking Animation
+   6. Tool Call Display
+   7. Input Area
+   8. File Card
+   9. Settings Page
+   10. Autocomplete Popup
+   11. Instruction Badge
+   12. Diff Preview
+   13. Inline Edit
+   14. MCP Panel
+   15. Drag & Drop Overlay
+   16. Message Actions
+   17. History Popup
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables
+   -------------------------------------------------------------------------- */
+
+:root {
+  --trae-radius-sm: 4px;
+  --trae-radius-md: 6px;
+  --trae-radius-lg: 8px;
+  --trae-radius-xl: 12px;
+  --trae-shadow-popup: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --trae-transition-fast: 0.15s;
+  --trae-transition-normal: 0.2s;
+  --trae-font-mono: monospace;
+  --trae-diff-added-bg: rgba(40, 167, 69, 0.12);
+  --trae-diff-removed-bg: rgba(220, 53, 69, 0.12);
+  --trae-diff-added-color: #28a745;
+  --trae-diff-removed-color: #dc3545;
+  --trae-backdrop-color: rgba(0, 0, 0, 0.4);
+  --trae-toast-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --trae-confirm-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.theme-dark {
+  --trae-shadow-popup: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --trae-diff-added-bg: rgba(40, 167, 69, 0.22);
+  --trae-diff-removed-bg: rgba(220, 53, 69, 0.22);
+  --trae-diff-added-color: #5cdb6e;
+  --trae-diff-removed-color: #ff6b6b;
+  --trae-backdrop-color: rgba(0, 0, 0, 0.6);
+  --trae-toast-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --trae-confirm-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   2. Layout & Container
+   -------------------------------------------------------------------------- */
+
+.trae-chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Tab Bar
+   -------------------------------------------------------------------------- */
+
+.trae-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.trae-chat-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.trae-chat-tabs {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 6px 16px;
+  background: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.trae-chat-tab {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.trae-chat-tab:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-chat-tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.trae-chat-tab-new {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 4px 10px;
+  line-height: 1;
+}
+
+.trae-chat-tab-close {
+  margin-left: 6px;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.trae-chat-tab-close:hover {
+  opacity: 1;
+}
+
+.trae-chat-tab-history {
+  font-size: 14px;
+  padding: 4px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Message Area
+   -------------------------------------------------------------------------- */
+
+.trae-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trae-message {
+  display: flex;
+  gap: 12px;
+}
+
+.trae-message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trae-message-avatar.user {
+  background: var(--accent);
+  color: white;
+}
+
+.trae-message-avatar.assistant {
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+.trae-message-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  user-select: text;
+}
+
+.trae-copy-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 13px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  line-height: 1;
+  z-index: 1;
+}
+
+.trae-message:hover .trae-copy-icon {
+  opacity: 0.7;
+}
+
+.trae-copy-icon:hover {
+  opacity: 1 !important;
+  background: var(--background-modifier-hover);
+}
+
+.trae-message-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-normal);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.trae-message-text.trae-message-markdown {
+  white-space: normal;
+}
+
+.trae-message-text.trae-message-markdown p {
+  margin: 0 0 8px 0;
+  line-height: 1.6;
+}
+
+.trae-message-text.trae-message-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.trae-message-text.trae-message-markdown ul,
+.trae-message-text.trae-message-markdown ol {
+  margin: 4px 0 8px 0;
+  padding-left: 20px;
+}
+
+.trae-message-text.trae-message-markdown li {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+.trae-message-text.trae-message-markdown h1,
+.trae-message-text.trae-message-markdown h2,
+.trae-message-text.trae-message-markdown h3,
+.trae-message-text.trae-message-markdown h4 {
+  margin: 12px 0 6px 0;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.trae-message-text.trae-message-markdown h1 { font-size: 1.3em; }
+.trae-message-text.trae-message-markdown h2 { font-size: 1.15em; }
+.trae-message-text.trae-message-markdown h3 { font-size: 1.05em; }
+
+.trae-message-text.trae-message-markdown blockquote {
+  margin: 8px 0;
+  padding: 4px 12px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: 0 4px 4px 0;
+}
+
+.trae-message-text.trae-message-markdown hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.trae-message-text.trae-message-markdown table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+  font-size: 13px;
+}
+
+.trae-message-text.trae-message-markdown th,
+.trae-message-text.trae-message-markdown td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.trae-message-text.trae-message-markdown th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+.trae-message-text.trae-message-markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.trae-message-text.trae-message-markdown .internal-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--text-accent);
+  padding: 0 1px;
+}
+
+.trae-message-text.trae-message-markdown .internal-link:hover {
+  border-bottom-style: solid;
+}
+
+.trae-message-text code {
+  background: var(--background-modifier-inline-code);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.trae-message-text pre {
+  background: var(--background-secondary);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.trae-message-text pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.trae-message-text img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Thinking Animation
+   -------------------------------------------------------------------------- */
+
+.trae-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.trae-thinking-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s infinite ease-in-out;
+}
+
+.trae-thinking-dot:nth-child(1) { animation-delay: 0s; }
+.trae-thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.trae-thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.trae-message-thinking .trae-message-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.trae-message-thinking .trae-message-text::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s infinite ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tool Call Display
+   -------------------------------------------------------------------------- */
+
+.trae-tool-call {
+  background: var(--background-secondary);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.trae-tool-call-title {
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 4px;
+}
+
+.trae-tool-result {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--background-primary);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   7. Input Area
+   -------------------------------------------------------------------------- */
+
+.trae-chat-input {
+  padding: 12px 16px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  position: relative;
+}
+
+.trae-input-container {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.trae-input-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.trae-input-textarea:focus {
+  border-color: var(--accent);
+}
+
+.trae-input-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.trae-input-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.trae-input-button:hover {
+  opacity: 0.9;
+}
+
+.trae-input-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   8. File Card
+   -------------------------------------------------------------------------- */
+
+.trae-file-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trae-file-card:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-file-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trae-file-name {
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+/* --------------------------------------------------------------------------
+   9. Settings Page
+   -------------------------------------------------------------------------- */
+
+.trae-settings-section {
+  margin-bottom: 24px;
+}
+
+.trae-settings-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 12px;
+}
+
+.trae-settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.trae-settings-label {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.trae-settings-value {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.trae-settings-input {
+  padding: 8px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 14px;
+  outline: none;
+}
+
+.trae-settings-input:focus {
+  border-color: var(--accent);
+}
+
+.trae-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--background-modifier-border);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.trae-toggle.active {
+  background: var(--accent);
+}
+
+.trae-toggle::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+}
+
+.trae-toggle.active::after {
+  transform: translateX(20px);
+}
+
+/* --------------------------------------------------------------------------
+   10. Autocomplete Popup
+   -------------------------------------------------------------------------- */
+
+.trae-completion-popup {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.trae-completion-list {
+  list-style: none;
+  padding: 4px;
+  margin: 0;
+}
+
+.trae-completion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.trae-completion-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-completion-item.active {
+  background: var(--accent);
+}
+
+.trae-completion-item.active .trae-completion-name,
+.trae-completion-item.active .trae-completion-path {
+  color: white;
+}
+
+.trae-completion-icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.trae-completion-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.trae-completion-name {
+  font-size: 14px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.trae-completion-path {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trae-skill-category {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. Instruction Badge
+   -------------------------------------------------------------------------- */
+
+.trae-instruction-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: 8px;
+  background: var(--background-modifier-hover);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.trae-instruction-label {
+  flex: 1;
+  color: var(--text-accent);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trae-instruction-edit-btn,
+.trae-instruction-clear-btn {
+  padding: 2px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.trae-instruction-edit-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.trae-instruction-clear-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-error);
+}
+
+/* --------------------------------------------------------------------------
+   12. Diff Preview
+   -------------------------------------------------------------------------- */
+
+.trae-diff-container {
+  max-height: 400px;
+  overflow-y: auto;
+  margin: 12px 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.trae-diff-line {
+  display: flex;
+  padding: 2px 8px;
+  min-height: 22px;
+}
+
+.trae-diff-line-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--background-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.trae-diff-line-number {
+  width: 40px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 12px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.trae-diff-line-prefix {
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.trae-diff-line-content {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding-left: 4px;
+}
+
+.trae-diff-line-added {
+  background: var(--trae-diff-added-bg);
+}
+
+.trae-diff-line-added .trae-diff-line-prefix {
+  color: var(--trae-diff-added-color);
+}
+
+.trae-diff-line-removed {
+  background: var(--trae-diff-removed-bg);
+}
+
+.trae-diff-line-removed .trae-diff-line-prefix {
+  color: var(--trae-diff-removed-color);
+}
+
+/* --------------------------------------------------------------------------
+   13. Inline Edit
+   -------------------------------------------------------------------------- */
+
+.trae-inline-edit-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trae-inline-edit-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.trae-button-accept {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.trae-button-accept:hover {
+  opacity: 0.9;
+}
+
+.trae-button-reject {
+  padding: 8px 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.trae-button-reject:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* --------------------------------------------------------------------------
+   14. MCP Panel
+   -------------------------------------------------------------------------- */
+
+.trae-mcp-toggle-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.trae-mcp-toggle-btn:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--accent);
+}
+
+.trae-mcp-panel {
+  margin-bottom: 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  overflow: hidden;
+}
+
+.trae-mcp-panel-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trae-mcp-resource-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.trae-mcp-resource-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.trae-mcp-resource-item:last-child {
+  border-bottom: none;
+}
+
+.trae-mcp-resource-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-mcp-resource-checkbox {
+  flex-shrink: 0;
+}
+
+.trae-mcp-resource-icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.trae-mcp-resource-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.trae-mcp-resource-name {
+  font-size: 13px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.trae-mcp-resource-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trae-mcp-resource-category {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  flex-shrink: 0;
+}
+
+.trae-mcp-panel-footer {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  justify-content: flex-end;
+}
+
+.trae-mcp-panel-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.trae-mcp-panel-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* --------------------------------------------------------------------------
+   15. Drag & Drop Overlay
+   -------------------------------------------------------------------------- */
+
+.trae-drag-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-accent);
+  background: var(--background-modifier-hover);
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  z-index: 100;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+/* --------------------------------------------------------------------------
+   16. Message Actions
+   -------------------------------------------------------------------------- */
+
+.trae-message-actions {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.trae-message:hover .trae-message-actions {
+  opacity: 1;
+}
+
+.trae-message-action-btn {
+  padding: 2px 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+
+.trae-message-action-btn:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   17. History Popup
+   -------------------------------------------------------------------------- */
+
+.trae-history-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  max-height: 60vh;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: var(--trae-shadow-popup);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.trae-history-popup-header {
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.trae-history-popup-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.trae-history-popup-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.trae-history-popup-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 4px;
+}
+
+.trae-history-popup-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-history-popup-item-open .trae-history-popup-item-title::after {
+  content: ' (当前)';
+  font-size: 11px;
+  color: var(--text-accent);
+  font-weight: 400;
+}
+
+.trae-history-popup-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-normal);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trae-history-popup-item-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.trae-history-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+/* --------------------------------------------------------------------------
+   18. Toast Notifications
+   -------------------------------------------------------------------------- */
+
+.trae-toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.trae-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: var(--trae-toast-shadow);
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+  pointer-events: auto;
+  max-width: 360px;
+}
+
+.trae-toast.trae-toast-visible {
+  transform: translateX(0);
+}
+
+.trae-toast-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.trae-toast-message {
+  font-size: 13px;
+  color: var(--text-normal);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.trae-toast-success {
+  border-left: 3px solid var(--color-green);
+}
+
+.trae-toast-error {
+  border-left: 3px solid var(--color-red);
+}
+
+.trae-toast-warning {
+  border-left: 3px solid var(--color-orange);
+}
+
+.trae-toast-info {
+  border-left: 3px solid var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   19. Confirm Dialog
+   -------------------------------------------------------------------------- */
+
+.trae-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--trae-backdrop-color);
+  backdrop-filter: blur(2px);
+}
+
+.trae-confirm-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  width: 380px;
+  max-width: 90vw;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: var(--trae-confirm-shadow);
+  padding: 20px;
+  outline: none;
+}
+
+.trae-confirm-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 12px;
+}
+
+.trae-confirm-message {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.trae-confirm-message code {
+  background: var(--background-modifier-inline-code);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.trae-confirm-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.trae-confirm-cancel-btn,
+.trae-confirm-confirm-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.trae-confirm-cancel-btn {
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.trae-confirm-cancel-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-confirm-confirm-btn {
+  background: var(--accent);
+  color: white;
+}
+
+.trae-confirm-confirm-btn:hover {
+  opacity: 0.9;
+}
+
+.trae-confirm-warn-btn {
+  background: var(--color-red);
+}
+
+.trae-confirm-warn-btn:hover {
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   20. Stop Button
+   -------------------------------------------------------------------------- */
+
+.trae-stop-btn {
+  background: var(--color-red) !important;
+}
+
+.trae-stop-btn:hover {
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   21. Code Block Enhancement
+   -------------------------------------------------------------------------- */
+
+.trae-code-wrapper {
+  position: relative;
+  margin: 8px 0;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.trae-code-wrapper pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.trae-code-wrapper.has-language pre {
+  padding-top: 8px;
+}
+
+.trae-code-lang-label {
+  display: block;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.trae-code-copy-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  line-height: 1;
+  z-index: 1;
+  background: var(--background-primary);
+  color: var(--text-muted);
+}
+
+.trae-code-wrapper:hover .trae-code-copy-btn {
+  opacity: 0.8;
+}
+
+.trae-code-copy-btn:hover {
+  opacity: 1 !important;
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.trae-code-wrapper.has-language .trae-code-copy-btn {
+  top: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   22. Thinking Block
+   -------------------------------------------------------------------------- */
+
+.trae-thinking-block {
+  margin: 4px 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+
+.trae-thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--background-primary);
+  border-bottom: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.trae-thinking-header:hover {
+  background: var(--background-modifier-hover);
+}
+
+.trae-thinking-block-open .trae-thinking-header {
+  border-bottom-color: var(--background-modifier-border);
+}
+
+.trae-thinking-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  flex-shrink: 0;
+  animation: trae-thinking-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes trae-thinking-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.trae-thinking-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.trae-thinking-timer {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.trae-thinking-toggle-icon {
+  font-size: 10px;
+  color: var(--text-faint);
+  transition: transform 0.2s;
+}
+
+.trae-thinking-block-open .trae-thinking-toggle-icon {
+  transform: rotate(0deg);
+}
+
+.trae-thinking-block:not(.trae-thinking-block-open) .trae-thinking-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.trae-thinking-body {
+  display: none;
+  padding: 8px 12px;
+}
+
+.trae-thinking-block-open .trae-thinking-body {
+  display: block;
+}
+
+.trae-thinking-body .trae-message-text {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.trae-thinking-body .trae-message-text.trae-message-markdown {
+  white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+   23. Tool Call Cards
+   -------------------------------------------------------------------------- */
+
+.trae-tool-calls-container {
+  margin: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trae-tool-call-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.trae-tool-call-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+.trae-tool-call-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.trae-tool-call-name {
+  font-weight: 600;
+  color: var(--text-normal);
+  font-size: 12px;
+}
+
+.trae-tool-call-args {
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+.trae-tool-call-status {
+  font-size: 12px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.trae-tool-call-started .trae-tool-call-status {
+  color: var(--text-accent);
+  animation: trae-tool-pulse 1.2s ease-in-out infinite;
+}
+
+.trae-tool-call-completed .trae-tool-call-status {
+  color: var(--color-green);
+}
+
+.trae-tool-call-error .trae-tool-call-status {
+  color: var(--color-red);
+}
+
+.trae-tool-call-error-msg {
+  display: block;
+  font-size: 11px;
+  color: var(--color-red);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+@keyframes trae-tool-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
